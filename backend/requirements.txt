@@ -1,0 +1,9 @@
+Flask>=3.0
+Werkzeug>=3.0
+scikit-learn>=1.4
+numpy>=1.26
+joblib>=1.4
+
+# Optional: only needed if you split the frontend onto a separate dev
+# server (different origin/port) instead of letting Flask serve it.
+# Flask-Cors>=4.0

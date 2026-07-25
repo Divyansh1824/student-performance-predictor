@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Student Performance Predictor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dash-shell">
+    <header class="dash-header">
+      <div>
+        <div class="brand-mark">Predictive Ledger</div>
+        <h1>Student Performance Predictor</h1>
+      </div>
+      <div class="dash-user">
+        <span>Signed in as <span class="username" id="usernameDisplay">—</span></span>
+        <button class="btn-ghost" id="logoutBtn">Log Out</button>
+      </div>
+    </header>
+
+    <main class="dash-body">
+      <!-- Prediction form -->
+      <section class="card">
+        <h2>New prediction</h2>
+        <p class="card-sub">Fill in the three fields below to generate a projected final score.</p>
+
+        <div id="formAlert" class="alert alert-error"></div>
+
+        <form id="predictForm">
+          <div class="form-field">
+            <label for="studyHours">Study hours / week</label>
+            <input type="number" id="studyHours" min="0" max="168" step="0.5" placeholder="e.g. 10" required>
+            <div class="field-error" id="studyHoursError">Enter a value between 0 and 168.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="attendance">Attendance percentage</label>
+            <input type="number" id="attendance" min="0" max="100" step="0.1" placeholder="e.g. 85" required>
+            <div class="field-error" id="attendanceError">Enter a value between 0 and 100.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="previousScore">Previous exam score</label>
+            <input type="number" id="previousScore" min="0" max="100" step="0.1" placeholder="e.g. 72" required>
+            <div class="field-error" id="previousScoreError">Enter a value between 0 and 100.</div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="predictBtn">Predict Score</button>
+        </form>
+      </section>
+
+      <!-- Result + history -->
+      <div>
+        <section class="card">
+          <h2>Prediction result</h2>
+          <p class="card-sub">Your most recent projection appears here.</p>
+
+          <div class="result-empty" id="resultEmpty">
+            <div class="glyph">?</div>
+            <p>No prediction yet.<br>Fill in the form to see a projected score.</p>
+          </div>
+
+          <div class="result-content" id="resultContent">
+            <div class="result-stamp" id="resultStamp">
+              <div class="score" id="resultScoreText">--</div>
+              <div class="score-max">/ 100</div>
+            </div>
+            <div class="result-details">
+              <h3 id="resultLabel">—</h3>
+              <p id="resultBlurb">—</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card history-card">
+          <h2>Prediction history</h2>
+          <p class="card-sub">All predictions saved to your account.</p>
+
+          <div class="history-table-wrap">
+            <table class="history-table" id="historyTable" style="display:none;">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Study Hrs</th>
+                  <th>Attendance</th>
+                  <th>Previous</th>
+                  <th>Predicted</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+            <div class="history-empty" id="historyEmpty">No predictions saved yet.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

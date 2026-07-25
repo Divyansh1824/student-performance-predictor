@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Predictor — Sign In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="auth-shell">
+    <!-- Left panel: brand / signature stamp -->
+    <div class="auth-side">
+      <div>
+        <div class="brand-mark">Report No. 001 &middot; Predictive Ledger</div>
+        <h1>Know the grade before the exam does.</h1>
+        <p class="tagline">
+          Enter study hours, attendance, and past results — the model
+          reads them like a transcript and stamps out a projected final score.
+        </p>
+      </div>
+
+      <div class="grade-stamp">
+        <div class="stamp-score">A+</div>
+        <div class="stamp-label">Predicted</div>
+      </div>
+
+      <div class="footnote">student-performance-predictor · v1.0</div>
+    </div>
+
+    <!-- Right panel: auth form -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" type="button">Log In</button>
+          <button class="auth-tab" id="tabSignup" type="button">Sign Up</button>
+        </div>
+
+        <div id="alertBox" class="alert alert-error"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+          <h2>Welcome back</h2>
+          <p class="subhead">Log in to view your predictions.</p>
+
+          <div class="form-field">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" autocomplete="username" placeholder="e.g. jane_doe" required>
+          </div>
+
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn-primary" id="loginBtn">Log In</button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" style="display:none;">
+          <h2>Create your account</h2>
+          <p class="subhead">Takes less than a minute.</p>
+
+          <div class="form-field">
+            <label for="signupUsername">Username</label>
+            <input type="text" id="signupUsername" autocomplete="username" placeholder="3-20 characters, letters/numbers/_" required>
+          </div>
+
+          <div class="form-field">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" autocomplete="new-password" placeholder="At least 6 characters" required>
+            <div class="field-hint">Use 6 or more characters.</div>
+          </div>
+
+          <div class="form-field">
+            <label for="signupPasswordConfirm">Confirm Password</label>
+            <input type="password" id="signupPasswordConfirm" autocomplete="new-password" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn-primary" id="signupBtn">Create Account</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

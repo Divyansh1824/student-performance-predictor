@@ -7,3 +7,4 @@ joblib>=1.4
 # Optional: only needed if you split the frontend onto a separate dev
 # server (different origin/port) instead of letting Flask serve it.
 # Flask-Cors>=4.0
+gunicorn>=22.0
